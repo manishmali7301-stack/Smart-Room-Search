@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Owner Dashboard - Smart Room Search{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem;">
+        <div>
+            <h2 style="color: var(--secondary); margin-bottom: 0.25rem;">Owner Dashboard</h2>
+            <p style="color: var(--text-muted);">Manage your listings and view seeker inquiries</p>
+        </div>
+        <a href="{{ url_for('add_room') }}" class="btn btn-primary">+ List New Room</a>
+    </div>
+
+    {% if rooms %}
+    <h3 style="color: var(--secondary); font-size: 1.25rem; margin-bottom: 1.5rem;">Your Room Listings</h3>
+    <div
+        style="overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 3rem;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Room Title</th>
+                    <th>Rent</th>
+                    <th>Location</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <td style="font-weight: 500;">{{ room.title }}</td>
+                    <td style="color: var(--primary); font-weight: 600;">₹{{ room.rent }}</td>
+                    <td style="color: var(--text-muted); font-size: 0.9rem;">📍 {{ room.location }}</td>
+                    <td style="text-align: right; display: flex; justify-content: flex-end; gap: 0.5rem;">
+                        <a href="{{ url_for('edit_room', id=room.id) }}" class="btn"
+                            style="padding: 6px 12px; font-size: 0.8rem; background: #f1f5f9; color: var(--text-main);">Edit</a>
+                        <a href="{{ url_for('delete_room', id=room.id) }}" class="btn btn-danger"
+                            style="padding: 6px 12px; font-size: 0.8rem;"
+                            onclick="return confirm('Delete this listing?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div
+        style="text-align: center; padding: 3rem; background: #f8fafc; border-radius: 8px; border: 2px dashed var(--border); margin-bottom: 3rem;">
+        <h3 style="color: var(--text-muted); margin-bottom: 1rem;">No rooms listed yet</h3>
+        <a href="{{ url_for('add_room') }}" class="btn btn-primary">Add Your First Room</a>
+    </div>
+    {% endif %}
+
+    <h3 style="color: var(--secondary); font-size: 1.25rem; margin-bottom: 1.5rem;">Recent Messages & Inquiries</h3>
+    {% if messages %}
+    <div style="overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border);">
+        <table>
+            <thead>
+                <tr>
+                    <th>Room</th>
+                    <th>From</th>
+                    <th>Contact</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for msg in messages %}
+                <tr style="vertical-align: top;">
+                    <td><strong>{{ msg.room_title }}</strong></td>
+                    <td style="font-weight: 500;">{{ msg.sender_name }}</td>
+                    <td><a href="tel:{{ msg.sender_contact }}"
+                            style="color: var(--primary); text-decoration: none; font-size: 0.9rem;">{{
+                            msg.sender_contact }}</a></td>
+                    <td style="max-width: 350px; font-size: 0.9rem; color: var(--text-main); line-height: 1.4;">{{
+                        msg.message_text }}</td>
+                    <td><span style="font-size: 0.8rem; color: var(--text-muted);">{{ msg.sent_at }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div
+        style="padding: 3rem; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); text-align: center; color: var(--text-muted);">
+        <p>No messages received yet. Your listings will appear here once seekers start inquiring.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

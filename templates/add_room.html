@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}List Your Room - Smart Room Search{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 700px; margin: 2rem auto;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="color: var(--secondary); font-size: 2rem;">List a New Room</h2>
+        <p style="color: var(--text-muted);">Provide details about your property to attract seekers</p>
+    </div>
+
+    <form action="{{ url_for('add_room') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">Property Title</label>
+            <input type="text" name="title" id="title" placeholder="e.g. Spacious Studio with City View" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label for="rent">Monthly Rent (₹)</label>
+                <input type="number" name="rent" id="rent" placeholder="e.g. 12000" required>
+            </div>
+            <div class="form-group">
+                <label for="room_type">Room Type</label>
+                <select name="room_type" id="room_type" required>
+                    <option value="Single">Single Room</option>
+                    <option value="Shared">Shared Room</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Neighborhood / Area</label>
+            <input type="text" name="location" id="location" placeholder="e.g. Bandra West, Mumbai" required>
+        </div>
+
+        <div class="form-group">
+            <label>Available Facilities</label>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; padding: 1rem; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); margin-top: 0.5rem;">
+                <label
+                    style="display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="facilities" value="WiFi" style="width: auto;"> WiFi
+                </label>
+                <label
+                    style="display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="facilities" value="Water" style="width: auto;"> 24/7 Water
+                </label>
+                <label
+                    style="display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="facilities" value="Parking" style="width: auto;"> Parking
+                </label>
+                <label
+                    style="display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="facilities" value="AC" style="width: auto;"> AC
+                </label>
+                <label
+                    style="display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="facilities" value="Kitchen" style="width: auto;"> Kitchen Access
+                </label>
+                <label
+                    style="display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: 0.9rem; cursor: pointer;">
+                    <input type="checkbox" name="facilities" value="Laundry" style="width: auto;"> Laundry
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Detailed Description</label>
+            <textarea name="description" id="description" rows="5"
+                placeholder="Share more details about the room, house rules, or the neighborhood..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="image">Property Image</label>
+            <input type="file" name="image" id="image" accept="image/*" style="padding: 8px;">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">High-quality photos get 3x more
+                inquiries.</p>
+        </div>
+
+        <div
+            style="display: flex; gap: 1rem; margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 2;">Publish Listing</button>
+            <a href="{{ url_for('dashboard') }}" class="btn"
+                style="flex: 1; background: #f1f5f9; color: var(--text-main);">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

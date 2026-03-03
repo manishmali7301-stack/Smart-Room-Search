@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Smart Room Search{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 4rem 0;">
+    <h1 style="font-size: 3rem; margin-bottom: 1rem; color: var(--secondary);">Welcome to Smart Room Search</h1>
+    <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 2.5rem;">
+        The most modern way to find your next home. Connecting room owners with seekers seamlessly.
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 1rem;">
+        <a href="{{ url_for('search') }}" class="btn btn-primary"
+            style="padding: 1rem 2.5rem; font-size: 1.1rem;">Search Rooms Now</a>
+        {% if not session.get('user_id') %}
+        <a href="{{ url_for('register') }}" class="btn"
+            style="background: white; border: 1px solid var(--border); padding: 1rem 2.5rem; font-size: 1.1rem; color: var(--text-main);">List
+            Your Room</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="room-grid">
+    <div style="grid-column: 1 / -1; text-align: center; margin-top: 2rem;">
+        <h2 style="font-size: 2rem; color: var(--secondary);">How it works</h2>
+    </div>
+    <div class="room-card" style="padding: 2.5rem; text-align: center;">
+        <div
+            style="background: #eef2ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+            🔍</div>
+        <h3 style="margin-bottom: 0.5rem;">1. Search</h3>
+        <p style="color: var(--text-muted);">Browse listings by location, price, and type to find what fits you best.
+        </p>
+    </div>
+    <div class="room-card" style="padding: 2.5rem; text-align: center;">
+        <div
+            style="background: #eef2ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+            💬</div>
+        <h3 style="margin-bottom: 0.5rem;">2. Contact</h3>
+        <p style="color: var(--text-muted);">Send a direct message to the owner to inquire about room availability.</p>
+    </div>
+    <div class="room-card" style="padding: 2.5rem; text-align: center;">
+        <div
+            style="background: #eef2ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem;">
+            🔑</div>
+        <h3 style="margin-bottom: 0.5rem;">3. Move In</h3>
+        <p style="color: var(--text-muted);">Finalize details with the owner and securely enjoy your new smart room!</p>
+    </div>
+</div>
+{% endblock %}

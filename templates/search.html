@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Search Rooms - Smart Room Search{% endblock %}
+
+{% block content %}
+<div class="dashboard-container" style="margin-top: 2rem;">
+    <h3 style="color: var(--secondary); margin-bottom: 2rem;">Find Your Perfect Room</h3>
+    <form action="{{ url_for('search') }}" method="GET"
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="location">Location</label>
+            <input type="text" name="location" id="location" placeholder="e.g. London"
+                value="{{ request.args.get('location', '') }}">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="max_rent">Max Rent (₹)</label>
+            <input type="number" name="max_rent" id="max_rent" placeholder="e.g. 15000"
+                value="{{ request.args.get('max_rent', '') }}">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="room_type">Room Type</label>
+            <select name="room_type" id="room_type">
+                <option value="">All Types</option>
+                <option value="Single" {% if request.args.get('room_type')=='Single' %}selected{% endif %}>Single Room
+                </option>
+                <option value="Shared" {% if request.args.get('room_type')=='Shared' %}selected{% endif %}>Shared Room
+                </option>
+            </select>
+        </div>
+        <div style="margin-bottom: 0;">
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">🔍 Apply Filters</button>
+        </div>
+    </form>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 3rem;">
+    <h2 style="font-size: 1.75rem; color: var(--secondary);">Available Rooms <span
+            style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">({{ rooms|length }} found)</span></h2>
+</div>
+
+{% if rooms %}
+<div class="room-grid">
+    {% for room in rooms %}
+    <div class="room-card">
+        <div style="position: relative;">
+            {% if room.image_path %}
+            <img src="{{ url_for('static', filename=room.image_path) }}" alt="{{ room.title }}" class="room-image">
+            {% else %}
+            <div
+                style="width: 100%; height: 220px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.9rem;">
+                No Image Available
+            </div>
+            {% endif %}
+            <div style="position: absolute; top: 12px; left: 12px;">
+                <span class="room-tag">{{ room.room_type }}</span>
+            </div>
+        </div>
+        <div class="room-info">
+            <div class="room-price">₹{{ room.rent }}<span>/month</span></div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--secondary);">{{ room.title }}</h3>
+            <p
+                style="color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 4px; margin-bottom: 1rem;">
+                📍 {{ room.location }}
+            </p>
+            <a href="{{ url_for('room_details', id=room.id) }}" class="btn btn-primary"
+                style="width: 100%; border-radius: 8px;">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div
+    style="text-align: center; padding: 5rem 2rem; background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); margin-top: 2rem;">
+    <div style="font-size: 3rem; margin-bottom: 1rem;">🏠</div>
+    <h3 style="color: var(--secondary);">No rooms found matching your criteria.</h3>
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">Try adjusting your filters or search for a different
+        location.</p>
+    <a href="{{ url_for('search') }}" class="btn btn-primary">Reset Filters</a>
+</div>
+{% endif %}
+{% endblock %}
